@@ -3,7 +3,7 @@ import React, {useState} from 'react'
 import {Link, router} from "expo-router";
 import CustomInput from "@/components/CustomInput";
 import CustomButton from "@/components/CustomButton";
-//import {createUser} from "@/lib/appwrite";
+import {createUser} from "@/lib/appwrite";
 
 const SignUp = () => {
 
@@ -11,7 +11,7 @@ const SignUp = () => {
     const [form, setForm] = useState({name: '', email: '', password: ''});
 
     const submit = async () => {
-        /* const {name, email, password} = form;
+        const {name, email, password} = form;
 
          if (!name || !email || !password) return Alert.alert('Error', 'Please enter a valid name, email & password');
 
@@ -28,7 +28,7 @@ const SignUp = () => {
          } finally {
              setIsSubmitting(false);
          }
-     }*/
+     }
         return (
             <View className="gap-8 bg-white rounded-lg p-5 mt-5">
                 <CustomInput
@@ -64,6 +64,5 @@ const SignUp = () => {
                 </View>
             </View>
         )
-    }
 }
 export default SignUp

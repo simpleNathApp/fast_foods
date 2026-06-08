@@ -3,14 +3,13 @@ import React from 'react'
 
 import {Redirect, Slot} from "expo-router";
 import {images} from "@/constants";
-//import useAuthStore from "@/store/auth.store";
+import useAuthSore from "@/store/auth.store";
 
 
 const AuthLayout = () => {
 
-    const isAuthenticated = false //useAuthStore();
-
-    if (isAuthenticated) return <Redirect href="/"/>
+    const { isAuthenticated } = useAuthSore();
+    if (isAuthenticated) return <Redirect href='/' />
 
     return (
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>

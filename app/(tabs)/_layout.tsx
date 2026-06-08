@@ -1,11 +1,12 @@
 import {Redirect, Slot, Tabs} from 'expo-router'
 import React from 'react'
-//import useAuthStore from "@/store/auth.store";
+import useAuthStore from "@/store/auth.store";
 import {TabsProps} from "expo-router/build/ui";
 import {TabBarIconProps} from "@/type";
 import {Image, Text, View} from "react-native";
 import {images} from "@/constants";
 import cn from "clsx";
+import {SafeAreaView} from "react-native-safe-area-context";
 
 
 const TabBarIcon = ({focused, icon, title}: TabBarIconProps) => (
@@ -19,9 +20,9 @@ const TabBarIcon = ({focused, icon, title}: TabBarIconProps) => (
 
 export default function TabLayout() {
 
-   // const {isAuthenticated} = useAuthStore();
+   const {isAuthenticated} = useAuthStore();
 
-   // if (!isAuthenticated) return <Redirect href="/sign-in"/>
+    if (!isAuthenticated) return <Redirect href="/sign-in"/>
     return (
         <Tabs screenOptions={{
             headerShown: false,
